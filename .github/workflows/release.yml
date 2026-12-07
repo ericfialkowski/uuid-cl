@@ -85,7 +85,7 @@ jobs:
 
           lines = [
             'class Uuid < Formula',
-            '  desc "CLI tool for generating UUIDs, CUIDs, NanoIDs, ULIDs, XIDs, and MongoDB ObjectIDs"',
+            '  desc "CLI tool for generating UUIDs, CUIDs, NanoIDs, ULIDs, XIDs, KSUIDs, TypeIDs, and MongoDB ObjectIDs"',
             f'  homepage "{repo}"',
             f'  version "{version}"',
             '  license "MIT"',
