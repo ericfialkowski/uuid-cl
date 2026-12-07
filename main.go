@@ -14,6 +14,8 @@ import (
 	"github.com/nrednav/cuid2"
 	"github.com/oklog/ulid/v2"
 	"github.com/rs/xid"
+	"github.com/segmentio/ksuid"
+	"go.jetify.com/typeid"
 	"go.mongodb.org/mongo-driver/v2/bson"
 )
 
@@ -29,6 +31,9 @@ func main() {
 	var genUlid bool
 	var genXid bool
 	var genObjectId bool
+	var genKsuid bool
+	var genTypeid bool
+	var prefix string
 	var demo bool
 	var clipCopy bool
 	var count int
@@ -46,6 +51,9 @@ func main() {
 	flag.BoolVar(&genUlid, "ulid", false, "Generate ulid")
 	flag.BoolVar(&genXid, "xid", false, "Generate xid")
 	flag.BoolVar(&genObjectId, "oid", false, "Generate MongoDB ObjectID")
+	flag.BoolVar(&genKsuid, "ksuid", false, "Generate ksuid")
+	flag.BoolVar(&genTypeid, "typeid", false, "Generate typeid")
+	flag.StringVar(&prefix, "prefix", "", "Type prefix for a typeid: lowercase letters and underscores (modifier to typeid)")
 	flag.IntVar(&count, "n", 1, "Number to generate")
 	flag.StringVar(&sep, "sep", "\n", "Separator character to use when generating multiples")
 	flag.IntVar(&length, "l", 0, "Length of a unique id to generate (modifier to cuid and nanoid")
@@ -59,10 +67,12 @@ func main() {
 		fmt.Printf("ulid: %s\n", createUlid(crypt))
 		fmt.Printf("xid: %s\n", createXid())
 		fmt.Printf("mongodb ObjectID: %s\n", createObjectID())
+		fmt.Printf("ksuid: %s\n", createKsuid())
+		fmt.Printf("typeid: %s\n", createTypeid(prefix))
 		os.Exit(0)
 	}
 
-	flags := []bool{genUuid, genCuid, genNanoid, genUlid, genXid, genObjectId}
+	flags := []bool{genUuid, genCuid, genNanoid, genUlid, genXid, genObjectId, genKsuid, genTypeid}
 	types := 0
 	for _, f := range flags {
 		if f {
@@ -77,7 +87,11 @@ func main() {
 
 	if types == 0 {
 		appName := strings.ToLower(os.Args[0])
-		if strings.Contains(appName, "uuid") {
+		if strings.Contains(appName, "ksuid") {
+			genKsuid = true
+		} else if strings.Contains(appName, "typeid") {
+			genTypeid = true
+		} else if strings.Contains(appName, "uuid") {
 			genUuid = true
 		} else if strings.Contains(appName, "cuid") {
 			genCuid = true
@@ -106,6 +120,10 @@ func main() {
 			u = createXid()
 		} else if genObjectId {
 			u = createObjectID()
+		} else if genKsuid {
+			u = createKsuid()
+		} else if genTypeid {
+			u = createTypeid(prefix)
 		}
 
 		lastChar := sep
@@ -201,4 +219,17 @@ func createXid() string {
 
 func createObjectID() string {
 	return bson.NewObjectID().Hex()
+}
+
+func createKsuid() string {
+	return ksuid.New().String()
+}
+
+func createTypeid(prefix string) string {
+	id, err := typeid.WithPrefix(prefix)
+	if err != nil {
+		_, _ = fmt.Fprintln(os.Stderr, err)
+		os.Exit(6)
+	}
+	return id.String()
 }

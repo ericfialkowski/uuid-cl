@@ -8,6 +8,8 @@ Simple little program to use for generating different types of unique ids on the
 * [ulids](https://github.com/ulid/spec)
 * [xids](https://github.com/rs/xid)
 * [MongoDB ObjectIDs](https://github.com/mongodb/mongo-go-driver/blob/v1/bson/primitive/objectid.go)
+* [ksuids](https://github.com/segmentio/ksuid)
+* [typeids](https://github.com/jetify-com/typeid)
 
 
 ## Why?
@@ -60,6 +62,12 @@ To further show "why," I expanded the utility to create other types of unique id
 -xid=true|false Generate xids (default = false unless executable is named ```xid```)
 
 -oid=true|false Generate MongoDB ObjectIDs (default = false unless executable is named ```oid```)
+
+-ksuid=true|false Generate ksuids (default = false unless executable is named ```ksuid```)
+
+-typeid=true|false Generate typeids (default = false unless executable is named ```typeid```)
+
+-prefix=string Type prefix for typeids, e.g. ```user``` gives ```user_01h455vb4pex5vsknk084sn02q``` (lowercase letters and underscores, default = none, modifier to typeid)
 
 -demo=true|false Generate one of each type (default = false)
 

@@ -26,8 +26,10 @@ Single-package Go CLI tool (`package main`) — all logic lives in `main.go` wit
 - `createUlid()` — ULIDs in fast or cryptographic mode
 - `createXid()` — XIDs (always 20 chars)
 - `createObjectID()` — MongoDB ObjectIDs (24 hex chars)
+- `createKsuid()` — KSUIDs (27 base62 chars)
+- `createTypeid()` — TypeIDs with optional `-prefix` (UUIDv7 suffix in base32)
 
-**Smart default behavior:** The binary detects its own executable name (`uuid`, `cuid`, `nanoid`, `ulid`, `xid`, `oid`) to set the default ID type — useful when installed via symlinks.
+**Smart default behavior:** The binary detects its own executable name (`ksuid`, `typeid`, `uuid`, `cuid`, `nanoid`, `ulid`, `xid`, `oid`) to set the default ID type — useful when installed via symlinks.
 
 **Clipboard:** The last generated ID is automatically copied to the clipboard (disable with `-clip=false`). Uses `github.com/atotto/clipboard`.
 
@@ -43,4 +45,6 @@ Single-package Go CLI tool (`package main`) — all logic lives in `main.go` wit
 | `github.com/oklog/ulid/v2` | ULID generation |
 | `github.com/rs/xid` | XID generation |
 | `go.mongodb.org/mongo-driver/v2` | MongoDB ObjectID |
+| `github.com/segmentio/ksuid` | KSUID generation |
+| `go.jetify.com/typeid` | TypeID generation |
 | `github.com/atotto/clipboard` | Clipboard access |

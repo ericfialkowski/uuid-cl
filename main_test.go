@@ -144,6 +144,46 @@ func TestCreateObjectID(t *testing.T) {
 	}
 }
 
+// --- createKsuid ---
+
+var base62Re = regexp.MustCompile(`^[0-9A-Za-z]+$`)
+
+func TestCreateKsuid(t *testing.T) {
+	result := createKsuid()
+	if len(result) != 27 {
+		t.Errorf("expected KSUID length 27, got %d: %q", len(result), result)
+	}
+	if !base62Re.MatchString(result) {
+		t.Errorf("expected base62 chars, got: %q", result)
+	}
+}
+
+// --- createTypeid ---
+
+var typeidSuffixRe = regexp.MustCompile(`^[0-7][0-9a-hjkmnp-tv-z]{25}$`)
+
+func TestCreateTypeid_NoPrefix(t *testing.T) {
+	result := createTypeid("")
+	if !typeidSuffixRe.MatchString(result) {
+		t.Errorf("expected bare 26-char base32 suffix, got: %q", result)
+	}
+}
+
+func TestCreateTypeid_WithPrefix(t *testing.T) {
+	for _, p := range []string{"user", "api_key"} {
+		t.Run(p, func(t *testing.T) {
+			result := createTypeid(p)
+			suffix, ok := strings.CutPrefix(result, p+"_")
+			if !ok {
+				t.Fatalf("expected prefix %q_, got: %q", p, result)
+			}
+			if !typeidSuffixRe.MatchString(suffix) {
+				t.Errorf("invalid typeid suffix: %q", suffix)
+			}
+		})
+	}
+}
+
 // --- uniqueness ---
 
 func TestUniqueness(t *testing.T) {
@@ -155,6 +195,8 @@ func TestUniqueness(t *testing.T) {
 		"ulid":     func() string { return createUlid(false) },
 		"xid":      createXid,
 		"objectid": createObjectID,
+		"ksuid":    createKsuid,
+		"typeid":   func() string { return createTypeid("test") },
 	}
 
 	for name, gen := range generators {
