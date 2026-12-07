@@ -5,7 +5,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```bash
-go build          # Build the binary (outputs ./uuid)
+make              # Build the binary (outputs ./uuid; plain `go build` would output ./uuid-cl)
+make check        # gofmt check + vet + tests
+make dist         # Cross-compile release binaries into dist/
+make tidy         # go mod tidy + go mod vendor (vendor/ is committed — re-sync after any go.mod change)
 go test ./...     # Run all tests
 go test -v        # Run tests with verbose output
 go test -run TestUUID  # Run a single test by name

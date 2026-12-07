@@ -28,7 +28,8 @@ To further show "why," I expanded the utility to create other types of unique id
 
 ## Building
 
-```go build```
+```make``` builds ```./uuid``` (or ```go build -o uuid``` without make). Run ```make help``` to list the other targets
+(```test```, ```check```, ```dist```, ```update```, ```clean```, etc.).
 
 
 ## Usage
