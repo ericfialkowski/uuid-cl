@@ -26,6 +26,14 @@ match _your_ needs.
 
 To further show "why," I expanded the utility to create other types of unique ids in addition to uuids.
 
+## Installing
+
+With [Homebrew](https://brew.sh) (macOS and Linux):
+
+```
+brew install ericfialkowski/tap/uuid
+```
+
 ## Building
 
 ```make``` builds ```./uuid``` (or ```go build -o uuid``` without make). Run ```make help``` to list the other targets
