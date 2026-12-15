@@ -1,8 +1,8 @@
 # github.com/atotto/clipboard v0.1.4
 ## explicit
 github.com/atotto/clipboard
-# github.com/gofrs/uuid/v5 v5.2.0
-## explicit; go 1.19
+# github.com/gofrs/uuid/v5 v5.5.1
+## explicit; go 1.25
 github.com/gofrs/uuid/v5
 # github.com/google/uuid v1.6.0
 ## explicit
@@ -26,16 +26,16 @@ github.com/segmentio/ksuid
 ## explicit; go 1.21
 go.jetify.com/typeid
 go.jetify.com/typeid/base32
-# go.mongodb.org/mongo-driver/v2 v2.10.1
+# go.mongodb.org/mongo-driver/v2 v2.11.0
 ## explicit; go 1.25.0
 go.mongodb.org/mongo-driver/v2/bson
 go.mongodb.org/mongo-driver/v2/internal/binaryutil
 go.mongodb.org/mongo-driver/v2/internal/bsoncoreutil
 go.mongodb.org/mongo-driver/v2/internal/decimal128
 go.mongodb.org/mongo-driver/v2/x/bsonx/bsoncore
-# golang.org/x/crypto v0.60.0
+# golang.org/x/crypto v0.61.0
 ## explicit; go 1.26.0
 golang.org/x/crypto/sha3
-# golang.org/x/sys v0.50.0
+# golang.org/x/sys v0.51.0
 ## explicit; go 1.26.0
 golang.org/x/sys/cpu
